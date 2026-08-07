@@ -1,3 +1,13 @@
+# Visual Studio
 .vs/
-.TodoApp/bin/
-.TodoApp/obj/
+
+# Build outputs
+**/bin/
+**/obj/
+
+# User-specific files
+*.user
+*.suo
+
+# macOS
+.DS_Store
