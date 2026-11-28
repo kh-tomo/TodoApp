@@ -1,0 +1,31 @@
+<ContentPage  xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+              x:Class="TodoApp.Views.TodoAddPage">
+    <VerticalStackLayout 
+        Padding="20"
+        Spacing="10">
+        <!--画面タイトル-->
+        <Label 
+            x:Name="lblTitle"
+            Text="ToDo登録"
+            FontSize="24"
+            FontAttributes="Bold"
+            HorizontalOptions="Center"/>
+        <!--タスク名-->
+        <Label Text="タスク名" Padding="0,10,0,0" />
+        <Entry x:Name="entTitle" Placeholder="タスク名を入力してください" />
+        <!--詳細-->
+        <Label Text="詳細" Padding="0,30,0,0"/>
+        <Editor x:Name="edtDescription" HeightRequest="200" />
+        <!--期限日-->
+        <Label Text="期限日" Padding="0,30,0,0"/>
+        <DatePicker x:Name="DatePicker"/>
+        
+        <HorizontalStackLayout Spacing="130" Padding="0,50,0,0">
+            <!--登録ボタン-->
+            <Button x:Name="btnSave" Text="登録" WidthRequest="120"/>
+            <!--キャンセルボタン-->
+            <Button x:Name="btnCancel" Text="キャンセル" WidthRequest="120"/>
+        </HorizontalStackLayout>
+    </VerticalStackLayout>
+</ContentPage>

@@ -1,0 +1,75 @@
+ <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+              x:Class="TodoApp.Views.TodoListPage">
+    <VerticalStackLayout
+        Padding="20"
+        Spacing="10">
+        <!--画面タイトル-->
+        <Label 
+            x:Name="lblTitle"
+            Text="ToDo一覧"
+            FontSize="24"
+            FontAttributes="Bold"
+            HorizontalOptions="Center"/>
+        <!--Todo一覧-->
+        <CollectionView x:Name="cvTodoList" ItemsSource="{Binding TodoItems}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid 
+                        RowDefinitions="Auto,Auto,Auto"
+                        ColumnDefinitions="Auto,*"
+                        Padding="10"
+                        RowSpacing="5"
+                        ColumnSpacing="10">
+
+                        <!-- 完了状態 -->
+                        <CheckBox
+                            x:Name="chkIsCompleted"
+                            Grid.Column="0"
+                            Grid.Row="0"
+                            IsChecked="{Binding IsCompleted}"
+                            VerticalOptions="Center" />
+
+                        <!-- タスク名 -->
+                        <Label
+                            x:Name="lblTodoTitle"
+                            Grid.Column="1"
+                            Grid.Row="0"
+                            Text="{Binding Title}"
+                            VerticalOptions="Center" />
+
+                        <!-- 期限日 -->
+                        <Label
+                            x:Name="lblDueDate"
+                            Grid.Column="1"
+                            Grid.Row="1"
+                            Text="{Binding DueDate, StringFormat='期限日：{0:yyyy/MM/dd}'}"
+                            VerticalOptions="Center" /> 
+
+                        <!-- ボタン -->
+                        <HorizontalStackLayout Grid.Column="1" Grid.Row="2" Spacing="5">    
+
+                            <!-- 詳細ボタン -->
+                            <Button x:Name="btnDetail" Text="詳細" WidthRequest="70" 
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}},
+                                      Path=BindingContext.DetailCommand}"
+                                    CommandParameter="{Binding .}" />
+
+                            <!-- 編集ボタン -->
+                            <Button x:Name="btnEdit" Text="編集" WidthRequest="70" 
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}},
+                                Path=BindingContext.EditCommand}"
+                                    CommandParameter="{Binding .}" />
+
+                            <!-- 削除ボタン -->
+                            <Button x:Name="btnDelete" Text="削除" WidthRequest="70" Command="{Binding DeleteCommand}"/>
+
+                        </HorizontalStackLayout>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <!--追加ボタン-->
+        <Button x:Name="btnAdd" Text="+ 追加" WidthRequest="120" HorizontalOptions="End" Command="{Binding AddCommand}"/>
+    </VerticalStackLayout>
+</ContentPage>

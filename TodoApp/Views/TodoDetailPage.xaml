@@ -1,0 +1,42 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+              x:Class="TodoApp.Views.TodoDetailPage">
+    <VerticalStackLayout 
+        Padding="20"
+        Spacing="10">
+        <!--画面タイトル-->
+        <Label 
+            x:Name="lblTitle"
+            Text="ToDo詳細"
+            FontSize="24"
+            FontAttributes="Bold"
+            HorizontalOptions="Center"/>
+        <!--タスク名-->
+        <Label Text="タスク名" Padding="0,10,0,0" />
+        <Label x:Name="lblTodoTitle"  Text="{Binding Title}"/>
+        <!--詳細-->
+        <Label Text="詳細" Padding="0,30,0,0"/>
+        <Label x:Name="lblDescription" Text="{Binding Description}" HeightRequest="200" />
+        <!--期限日-->
+        <Label Text="期限日" Padding="0,30,0,0"/>
+        <Label x:Name="lblDueDate" Text="{Binding DueDate, StringFormat='{yyyy/MM/dd}'}"/>
+        <!--完了状態-->
+        <Label x:Name="lblIsCompleted" Text="未完了">
+            <Label.Triggers>
+                <DataTrigger TargetType="Label" Binding="{Binding IsCompleted}" Value="True">
+                    <Setter Property="Text" Value="完了" />
+                </DataTrigger>
+            </Label.Triggers>
+        </Label>
+        <!--登録日時-->
+        <Label x:Name="lblCreatedAt" Text="{Binding CreatedAt, StringFormat='{yyyy/MM/dd HH:mm:ss}'}"/>
+        <!--更新日時-->
+        <Label x:Name="lblUpdatedAt" Text="{Binding UpdatedAt, StringFormat='{yyyy/MM/dd HH:mm:ss}'}"/>
+        <HorizontalStackLayout Spacing="130" Padding="0,50,0,0">
+            <!--編集ボタン-->
+            <Button x:Name="btnUpdate" Text="編集" WidthRequest="120"/>
+            <!--キャンセルボタン-->
+            <Button x:Name="btnCancel" Text="キャンセル" WidthRequest="120"/>
+        </HorizontalStackLayout>
+    </VerticalStackLayout>
+</ContentPage>
