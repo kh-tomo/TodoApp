@@ -28,12 +28,12 @@ namespace TodoApp.ViewModel
             //Commandの初期化
             LoadTodosCommand = new Command(async () => await LoadTodoAsync());
             AddCommand = new Command(async () => await AddTodoCommand());
-            DetailCommand = new Command(async () => await DetailTodoCommand());
-            EditCommand = new Command(async () => await EditTodoCommand());
-            DeleteCommand = new Command(DeleteTodoCommand);
+            DetailCommand = new Command<int>(async (id) => await DetailTodoCommand(id));
+            EditCommand = new Command<int>(async (id) => await EditTodoCommand(id));
+            DeleteCommand = new Command<int>(async (id) => await DeleteTodoCommand(id));
         }
 
-        private async Task LoadTodoAsync()  
+        public async Task LoadTodoAsync()  
         {
             if (IsBusy)
                 return;
@@ -43,29 +43,29 @@ namespace TodoApp.ViewModel
                 IsBusy = true;
                 ErrorMessage = string.Empty;
 
-                #region モックデータを読み込む
-                using Stream stream = await FileSystem.OpenAppPackageFileAsync("mock-todos.json");
+            #region モックデータを読み込む
+            using Stream stream = await FileSystem.OpenAppPackageFileAsync("mock-todos.json");
 
-                List<TodoItem> items = await JsonSerializer.DeserializeAsync<List<TodoItem>>(
-                    stream,
-                    new JsonSerializerOptions
-                    {
-                        PropertyNameCaseInsensitive = true
-                    });
-                #endregion
+            List<TodoItem>? items = await JsonSerializer.DeserializeAsync<List<TodoItem>> (
+                stream,
+                new JsonSerializerOptions
+                { 
+                    PropertyNameCaseInsensitive = true 
+                });
+            #endregion
 
-                if (items == null)
-                {
-                    return;
-                }
-
-                TodoItems.Clear();
-
-                foreach (var item in items)
-                {
-                    TodoItems.Add(item);
-                }
+            if (items == null)
+            {
+                return;
             }
+
+            TodoItems.Clear();
+
+            foreach (var item in items)
+            {
+                TodoItems.Add(item);
+            }
+        }
             catch (Exception ex)
             {
                 ErrorMessage = "ToDo一覧の取得に失敗しました。" + ex.Message;
@@ -89,25 +89,40 @@ namespace TodoApp.ViewModel
         /// <summary>
         /// 選択したToDoの詳細画面へ遷移する
         /// </summary>
-        private async Task DetailTodoCommand()
+        private async Task DetailTodoCommand(int id)
         {
-            await Shell.Current.GoToAsync(nameof(Views.TodoDetailPage));
+            await Shell.Current.GoToAsync(nameof(Views.TodoDetailPage),
+                new Dictionary<string, object>
+                {
+                    { "Id", id }
+                });
         }
 
         /// <summary>
         /// 選択したToDoの編集画面へ遷移する
         /// </summary>
-        private async Task EditTodoCommand()
+        private async Task EditTodoCommand(int id)
         {
-            await Shell.Current.GoToAsync(nameof(Views.TodoEditPage));
+            await Shell.Current.GoToAsync(
+                nameof(Views.TodoEditPage),
+                new Dictionary<string, object>
+                {
+                    { "Id", id }
+                }
+                );
         }
 
         /// <summary>
         /// Handles the delete todo command.
         /// </summary>
-        private void DeleteTodoCommand()
+        private async Task DeleteTodoCommand(int id)
         {
-            Console.WriteLine("Delete button clicked");
+            bool result = await Shell.Current.DisplayAlertAsync("確認", "削除してもよろしいですか？", "はい", "いいえ");
+            TodoItem? todo = TodoItems.FirstOrDefault(x => x.Id == id);
+            if(todo != null && result)
+            {
+                TodoItems.Remove(todo);
+            }
         }
     }
 }

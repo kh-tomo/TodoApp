@@ -13,26 +13,29 @@
             HorizontalOptions="Center"/>
         <!--タスク名-->
         <Label Text="タスク名" Padding="0,10,0,0" />
-        <Label x:Name="lblTodoTitle"  Text="{Binding Title}"/>
+        <Label x:Name="lblTodoTitle"  Text="{Binding Todo.Title}"/>
         <!--詳細-->
-        <Label Text="詳細" Padding="0,30,0,0"/>
-        <Label x:Name="lblDescription" Text="{Binding Description}" HeightRequest="200" />
+        <Label Text="詳細" Padding="0,10,0,0"/>
+        <Label x:Name="lblDescription" Text="{Binding Todo.Description}" HeightRequest="200" />
         <!--期限日-->
-        <Label Text="期限日" Padding="0,30,0,0"/>
-        <Label x:Name="lblDueDate" Text="{Binding DueDate, StringFormat='{yyyy/MM/dd}'}"/>
+        <Label Text="期限日" Padding="0,10,0,0"/>
+        <Label x:Name="lblDueDate" Text="{Binding Todo.DueDate, StringFormat='{yyyy/MM/dd}'}"/>
         <!--完了状態-->
+        <Label Text="完了状態" Padding="0,10,0,0"/>
         <Label x:Name="lblIsCompleted" Text="未完了">
             <Label.Triggers>
-                <DataTrigger TargetType="Label" Binding="{Binding IsCompleted}" Value="True">
+                <DataTrigger TargetType="Label" Binding="{Binding Todo.IsCompleted}" Value="True">
                     <Setter Property="Text" Value="完了" />
                 </DataTrigger>
             </Label.Triggers>
         </Label>
         <!--登録日時-->
-        <Label x:Name="lblCreatedAt" Text="{Binding CreatedAt, StringFormat='{yyyy/MM/dd HH:mm:ss}'}"/>
+        <Label Text="登録日時" Padding="0,10,0,0"></Label>
+        <Label x:Name="lblCreatedAt" Text="{Binding Todo.CreatedAt, StringFormat='{yyyy/MM/dd HH:mm:ss}'}"/>
         <!--更新日時-->
-        <Label x:Name="lblUpdatedAt" Text="{Binding UpdatedAt, StringFormat='{yyyy/MM/dd HH:mm:ss}'}"/>
-        <HorizontalStackLayout Spacing="130" Padding="0,50,0,0">
+        <Label Text="更新日時" Padding="0,10,0,0"></Label>
+        <Label x:Name="lblUpdatedAt" Text="{Binding Todo.UpdatedAt, StringFormat='{yyyy/MM/dd HH:mm:ss}'}"/>
+        <HorizontalStackLayout Spacing="130" Padding="0,30,0,0">
             <!--編集ボタン-->
             <Button x:Name="btnUpdate" Text="編集" WidthRequest="120"/>
             <!--キャンセルボタン-->

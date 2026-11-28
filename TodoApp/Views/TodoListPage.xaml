@@ -50,19 +50,24 @@
                         <HorizontalStackLayout Grid.Column="1" Grid.Row="2" Spacing="5">    
 
                             <!-- 詳細ボタン -->
-                            <Button x:Name="btnDetail" Text="詳細" WidthRequest="70" 
+                            <Button x:Name="btnDetail" 
+                                    Text="詳細" 
+                                    WidthRequest="70" 
                                     Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}},
                                       Path=BindingContext.DetailCommand}"
-                                    CommandParameter="{Binding .}" />
+                                    CommandParameter="{Binding Id}" />
 
                             <!-- 編集ボタン -->
                             <Button x:Name="btnEdit" Text="編集" WidthRequest="70" 
                                     Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}},
                                 Path=BindingContext.EditCommand}"
-                                    CommandParameter="{Binding .}" />
+                                    CommandParameter="{Binding Id}" />
 
                             <!-- 削除ボタン -->
-                            <Button x:Name="btnDelete" Text="削除" WidthRequest="70" Command="{Binding DeleteCommand}"/>
+                            <Button x:Name="btnDelete" Text="削除" WidthRequest="70"     
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}},
+                                Path=BindingContext.DeleteCommand}" 
+                                    CommandParameter="{Binding Id}"/>
 
                         </HorizontalStackLayout>
                     </Grid>

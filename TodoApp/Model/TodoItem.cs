@@ -30,11 +30,11 @@ public class TodoItem
     /// <summary>
     /// 登録日時
     /// </summary>
-    private DateTime CreatedAt { get; set; } = DateTime.Now;
+    public DateTime CreatedAt { get; set; } = DateTime.Now;
 
     /// <summary>
     /// 更新日時
     /// </summary>
-    private DateTime UpdatedAt { get; set; } = DateTime.Now;
+    public DateTime UpdatedAt { get; set; } = DateTime.Now;
 
 }
