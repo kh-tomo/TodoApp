@@ -10,12 +10,12 @@ namespace TodoApp.ViewModel
         /// <summary>
         /// 処理中状態
         /// </summary>
-        private bool IsBusy = false;
+        protected bool IsBusy = false;
 
         /// <summary>
         /// エラーメッセージ
         /// </summary>
-        private string ErrorMessage = string.Empty;
+        protected string ErrorMessage = string.Empty;
 
     }
 }

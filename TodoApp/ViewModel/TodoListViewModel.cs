@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Text;
+using System.Text.Json;
 using System.Windows.Input;
 using TodoApp.Model;
 
@@ -15,6 +16,7 @@ namespace TodoApp.ViewModel
         public ObservableCollection<TodoItem> TodoItems { get; } = new();
 
         //Commandの定義
+        public ICommand LoadTodosCommand { get; }
         public ICommand AddCommand { get; }
         public ICommand DetailCommand { get; }
         public ICommand EditCommand { get; }
@@ -24,10 +26,55 @@ namespace TodoApp.ViewModel
         {
             TodoItems = new ObservableCollection<TodoItem>();
             //Commandの初期化
+            LoadTodosCommand = new Command(async () => await LoadTodoAsync());
             AddCommand = new Command(async () => await AddTodoCommand());
             DetailCommand = new Command(async () => await DetailTodoCommand());
             EditCommand = new Command(async () => await EditTodoCommand());
             DeleteCommand = new Command(DeleteTodoCommand);
+        }
+
+        private async Task LoadTodoAsync()  
+        {
+            if (IsBusy)
+                return;
+
+            try
+            {
+                IsBusy = true;
+                ErrorMessage = string.Empty;
+
+                #region モックデータを読み込む
+                using Stream stream = await FileSystem.OpenAppPackageFileAsync("mock-todos.json");
+
+                List<TodoItem> items = await JsonSerializer.DeserializeAsync<List<TodoItem>>(
+                    stream,
+                    new JsonSerializerOptions
+                    {
+                        PropertyNameCaseInsensitive = true
+                    });
+                #endregion
+
+                if (items == null)
+                {
+                    return;
+                }
+
+                TodoItems.Clear();
+
+                foreach (var item in items)
+                {
+                    TodoItems.Add(item);
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorMessage = "ToDo一覧の取得に失敗しました。" + ex.Message;
+                Console.WriteLine(ErrorMessage);
+            }
+            finally
+            {
+                IsBusy = false;
+            }
         }
 
         /// <summary>
@@ -44,7 +91,6 @@ namespace TodoApp.ViewModel
         /// </summary>
         private async Task DetailTodoCommand()
         {
-            Console.WriteLine("🍎");
             await Shell.Current.GoToAsync(nameof(Views.TodoDetailPage));
         }
 
@@ -53,7 +99,6 @@ namespace TodoApp.ViewModel
         /// </summary>
         private async Task EditTodoCommand()
         {
-            Console.WriteLine("🍎");
             await Shell.Current.GoToAsync(nameof(Views.TodoEditPage));
         }
 
