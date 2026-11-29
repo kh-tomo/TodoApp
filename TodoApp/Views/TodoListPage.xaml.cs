@@ -1,4 +1,4 @@
-using Microsoft.VisualBasic;
+﻿using Microsoft.VisualBasic;
 using System.Diagnostics;
 using TodoApp.Model;
 using TodoApp.ViewModel;
@@ -8,8 +8,8 @@ namespace TodoApp.Views;
 public partial class TodoListPage : ContentPage
 {
     public TodoListPage()
-	{
-		InitializeComponent();
+    {
+        InitializeComponent();
 
         // BindingContextを設定
         BindingContext = new TodoListViewModel();
