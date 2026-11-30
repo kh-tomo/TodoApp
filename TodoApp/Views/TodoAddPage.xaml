@@ -13,19 +13,19 @@
             HorizontalOptions="Center"/>
         <!--タスク名-->
         <Label Text="タスク名" Padding="0,10,0,0" />
-        <Entry x:Name="entTitle" Placeholder="タスク名を入力してください" />
+        <Entry x:Name="entTitle" Placeholder="タスク名を入力してください" Text="{Binding Title}"/>
         <!--詳細-->
         <Label Text="詳細" Padding="0,30,0,0"/>
-        <Editor x:Name="edtDescription" HeightRequest="200" />
+        <Editor x:Name="edtDescription" HeightRequest="200" Text="{Binding Description}"/>
         <!--期限日-->
         <Label Text="期限日" Padding="0,30,0,0"/>
-        <DatePicker x:Name="DatePicker"/>
+        <DatePicker x:Name="DatePicker" Date="{Binding DueDate}"/>
         
         <HorizontalStackLayout Spacing="130" Padding="0,50,0,0">
             <!--登録ボタン-->
-            <Button x:Name="btnSave" Text="登録" WidthRequest="120"/>
+            <Button x:Name="btnSave" Text="登録" WidthRequest="120" Command="{Binding SaveCommand}"/>
             <!--キャンセルボタン-->
-            <Button x:Name="btnCancel" Text="キャンセル" WidthRequest="120"/>
+            <Button x:Name="btnCancel" Text="キャンセル" WidthRequest="120" Command="{Binding CancelCommand}"/>
         </HorizontalStackLayout>
     </VerticalStackLayout>
 </ContentPage>

@@ -8,7 +8,7 @@ using TodoApp.Model;
 
 namespace TodoApp.ViewModel
 {
-    internal class TodoListViewModel : BaseViewModel
+    internal class TodoListViewModel : BaseViewModel, IQueryAttributable
     {
         /// <summary>
         /// ToDo一覧
@@ -33,6 +33,19 @@ namespace TodoApp.ViewModel
             DeleteCommand = new Command<int>(async (id) => await DeleteTodoCommand(id));
         }
 
+        #region SQLite作成時に削除
+        TodoItem? AddTodoItem;
+        public void ApplyQueryAttributes(IDictionary<string, object> query)
+        {
+            if (query.TryGetValue("newTodo", out var value)
+             && value is TodoItem todo)
+            {
+                // 一覧に追加
+                AddTodoItem = todo;
+            }
+        }
+        #endregion
+
         public async Task LoadTodoAsync()  
         {
             if (IsBusy)
@@ -43,29 +56,34 @@ namespace TodoApp.ViewModel
                 IsBusy = true;
                 ErrorMessage = string.Empty;
 
-            #region モックデータを読み込む
-            using Stream stream = await FileSystem.OpenAppPackageFileAsync("mock-todos.json");
+                #region モックデータを読み込む
+                using Stream stream = await FileSystem.OpenAppPackageFileAsync("mock-todos.json");
 
-            List<TodoItem>? items = await JsonSerializer.DeserializeAsync<List<TodoItem>> (
-                stream,
-                new JsonSerializerOptions
-                { 
-                    PropertyNameCaseInsensitive = true 
-                });
-            #endregion
+                List<TodoItem>? items = await JsonSerializer.DeserializeAsync<List<TodoItem>> (
+                    stream,
+                    new JsonSerializerOptions
+                    { 
+                        PropertyNameCaseInsensitive = true 
+                    });
+                #endregion
 
-            if (items == null)
-            {
-                return;
+                if (items == null)
+                {
+                    return;
+                }
+
+                TodoItems.Clear();
+
+                foreach (var item in items)
+                {
+                    TodoItems.Add(item);
+                }
+
+                if(AddTodoItem != null)
+                {
+                    TodoItems.Add(AddTodoItem);
+                }
             }
-
-            TodoItems.Clear();
-
-            foreach (var item in items)
-            {
-                TodoItems.Add(item);
-            }
-        }
             catch (Exception ex)
             {
                 ErrorMessage = "ToDo一覧の取得に失敗しました。" + ex.Message;
@@ -117,9 +135,9 @@ namespace TodoApp.ViewModel
         /// </summary>
         private async Task DeleteTodoCommand(int id)
         {
-            bool result = await Shell.Current.DisplayAlertAsync("確認", "削除してもよろしいですか？", "はい", "いいえ");
+            bool result = await Shell.Current.DisplayAlertAsync("確認", "削除してもよろしいですか？", "いいえ", "はい");
             TodoItem? todo = TodoItems.FirstOrDefault(x => x.Id == id);
-            if(todo != null && result)
+            if(todo != null && !result)
             {
                 TodoItems.Remove(todo);
             }

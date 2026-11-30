@@ -25,16 +25,16 @@ public class TodoItem
     /// <summary>
     /// 完了状態
     /// </summary>
-    public bool IsCompleted { get; set; } = false;
+    public bool IsCompleted { get; set; }
 
     /// <summary>
     /// 登録日時
     /// </summary>
-    public DateTime CreatedAt { get; set; } = DateTime.Now;
+    public DateTime CreatedAt { get; set; }
 
     /// <summary>
     /// 更新日時
     /// </summary>
-    public DateTime UpdatedAt { get; set; } = DateTime.Now;
+    public DateTime UpdatedAt { get; set; }
 
 }
