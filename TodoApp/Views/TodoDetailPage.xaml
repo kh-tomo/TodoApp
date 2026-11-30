@@ -37,9 +37,9 @@
         <Label x:Name="lblUpdatedAt" Text="{Binding Todo.UpdatedAt, StringFormat='{yyyy/MM/dd HH:mm:ss}'}"/>
         <HorizontalStackLayout Spacing="130" Padding="0,30,0,0">
             <!--編集ボタン-->
-            <Button x:Name="btnUpdate" Text="編集" WidthRequest="120"/>
+            <Button x:Name="btnUpdate" Text="編集" WidthRequest="120" Command="{Binding EditCommand}" />
             <!--キャンセルボタン-->
-            <Button x:Name="btnCancel" Text="キャンセル" WidthRequest="120"/>
+            <Button x:Name="btnCancel" Text="キャンセル" WidthRequest="120" Command="{Binding BackCommand}"/>
         </HorizontalStackLayout>
     </VerticalStackLayout>
 </ContentPage>

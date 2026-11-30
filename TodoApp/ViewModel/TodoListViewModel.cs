@@ -28,9 +28,9 @@ namespace TodoApp.ViewModel
             //Commandの初期化
             LoadTodosCommand = new Command(async () => await LoadTodoAsync());
             AddCommand = new Command(async () => await AddTodoCommand());
-            DetailCommand = new Command<int>(async (id) => await DetailTodoCommand(id));
-            EditCommand = new Command<int>(async (id) => await EditTodoCommand(id));
-            DeleteCommand = new Command<int>(async (id) => await DeleteTodoCommand(id));
+            DetailCommand = new Command<int>(async (id) => await DetailTodoAsync(id));
+            EditCommand = new Command<int>(async (id) => await EditTodoAsync(id));
+            DeleteCommand = new Command<int>(async (id) => await DeleteTodoAsync(id));
         }
 
         #region SQLite作成時に削除
@@ -107,7 +107,7 @@ namespace TodoApp.ViewModel
         /// <summary>
         /// 選択したToDoの詳細画面へ遷移する
         /// </summary>
-        private async Task DetailTodoCommand(int id)
+        private async Task DetailTodoAsync(int id)
         {
             await Shell.Current.GoToAsync(nameof(Views.TodoDetailPage),
                 new Dictionary<string, object>
@@ -119,7 +119,7 @@ namespace TodoApp.ViewModel
         /// <summary>
         /// 選択したToDoの編集画面へ遷移する
         /// </summary>
-        private async Task EditTodoCommand(int id)
+        private async Task EditTodoAsync(int id)
         {
             await Shell.Current.GoToAsync(
                 nameof(Views.TodoEditPage),
@@ -133,7 +133,7 @@ namespace TodoApp.ViewModel
         /// <summary>
         /// Handles the delete todo command.
         /// </summary>
-        private async Task DeleteTodoCommand(int id)
+        private async Task DeleteTodoAsync(int id)
         {
             bool result = await Shell.Current.DisplayAlertAsync("確認", "削除してもよろしいですか？", "いいえ", "はい");
             TodoItem? todo = TodoItems.FirstOrDefault(x => x.Id == id);

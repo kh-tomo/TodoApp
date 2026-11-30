@@ -23,15 +23,19 @@ namespace TodoApp.ViewModel
             }
         }
 
+        private int SelectedId { get; set; }
+
         //Commandの定義
         public ICommand LoadTodoCommand { get; }
+        public ICommand EditCommand { get; }
+        public ICommand BackCommand { get; }
 
         public void ApplyQueryAttributes(IDictionary<string, object> query)
         {
            if(query.TryGetValue("Id", out var value))
             {
-               int id = Convert.ToInt32(value);
-                LoadTodoCommand.Execute(id);
+                SelectedId = Convert.ToInt32(value);
+                LoadTodoCommand.Execute(SelectedId);
             }
         }
 
@@ -39,8 +43,15 @@ namespace TodoApp.ViewModel
         {
             //Commandの初期化
             LoadTodoCommand = new Command<int>(async (id) => await LoadTodoAsync(id));
+            EditCommand = new Command(async () => await EditTodoAsync(SelectedId));
+            BackCommand = new Command(async () => await CancelAsync());
         }
 
+        /// <summary>
+        /// Todo詳細を取得
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
         private async Task LoadTodoAsync(int id)
         {
             if (IsBusy)
@@ -79,6 +90,31 @@ namespace TodoApp.ViewModel
             {
                 IsBusy = false;
             }
+        }
+
+        /// <summary>
+        /// 編集画面へ遷移する
+        /// </summary>
+        /// <returns></returns>
+        private async Task EditTodoAsync(int id)
+        {
+            Console.WriteLine("編集画面へ遷移する");
+            await Shell.Current.GoToAsync(
+                nameof(Views.TodoEditPage),
+                new Dictionary<string, object>
+                {
+                    { "Id", id }
+                }
+                );
+        }
+
+        /// <summary>
+        /// 一覧画面へ戻る
+        /// </summary>
+        /// <returns></returns>
+        private async Task CancelAsync()
+        {
+            await Shell.Current.GoToAsync("..");
         }
     }
 }
